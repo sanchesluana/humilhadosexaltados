@@ -1,1 +1,203 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+<title>Contagem para as Férias</title>
+
+<style>
+
+body{
+    margin:0;
+    font-family:Arial, sans-serif;
+    overflow:hidden;
+    background:#111;
+}
+
+#fundo{
+    position:fixed;
+    inset:0;
+    background:url('FUNDO.jpg') center center;
+    background-size:cover;
+    filter:brightness(0.5);
+}
+
+#overlay{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.25);
+}
+
+#painel{
+    position:absolute;
+    top:20px;
+    left:50%;
+    transform:translateX(-50%);
+    text-align:center;
+    color:white;
+    z-index:5;
+    width:90%;
+}
+
+h1{
+    margin-bottom:10px;
+}
+
+#contador{
+    font-size:2rem;
+    font-weight:bold;
+}
+
+#dias{
+    font-size:1.2rem;
+    margin-top:10px;
+}
+
+#estrada{
+    position:absolute;
+    bottom:70px;
+    left:5%;
+    width:90%;
+    height:14px;
+    background:#8e8e8e;
+    border-radius:20px;
+    z-index:2;
+}
+
+#portal{
+    position:absolute;
+    right:-25px;
+    top:-38px;
+    width:80px;
+    height:80px;
+    border-radius:50%;
+    background:
+      radial-gradient(circle at center,
+      #000 35%,
+      #222 55%,
+      #444 70%,
+      #111 100%);
+    box-shadow:
+      0 0 20px #000,
+      inset 0 0 20px #000;
+    z-index:4;
+}
+
+#lutadora{
+    position:absolute;
+    bottom:10px;
+    left:5%;
+    height:180px;
+    transition:left 1s ease;
+    z-index:3;
+}
+
+#rodape{
+    position:absolute;
+    bottom:15px;
+    width:100%;
+    text-align:center;
+    color:white;
+    z-index:5;
+    font-size:14px;
+}
+
+@media(max-width:768px){
+
+    #lutadora{
+        height:120px;
+    }
+
+    #contador{
+        font-size:1.5rem;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="fundo"></div>
+<div id="overlay"></div>
+
+<div id="painel">
+
+    <h1>🏖️ Rumo às férias</h1>
+
+    <div id="contador"></div>
+
+    <div id="dias"></div>
+
+</div>
+
+<div id="estrada">
+
+    <div id="portal"></div>
+
+</div>
+
+<img src="lutadora.png" id="lutadora">
+
+<div id="rodape">
+    Cada plantão concluído é um passo mais perto 🌴
+</div>
+
+<script>
+
+const TOTAL_PLANTOES = 112;
+
+const DATA_INICIAL = new Date('2026-11-29');
+const DATA_FERIAS = new Date('2027-02-01');
+
+function atualizar(){
+
+    const agora = new Date();
+
+    const totalTempo =
+        DATA_FERIAS - DATA_INICIAL;
+
+    const tempoDecorrido =
+        agora - DATA_INICIAL;
+
+    let progresso =
+        tempoDecorrido / totalTempo;
+
+    progresso = Math.max(0,Math.min(1,progresso));
+
+    const plantoesRestantes =
+        Math.ceil(
+            TOTAL_PLANTOES * (1 - progresso)
+        );
+
+    const diasRestantes =
+        Math.ceil(
+            (DATA_FERIAS - agora)
+            /
+            (1000*60*60*24)
+        );
+
+    document.getElementById('contador').innerHTML =
+        `${plantoesRestantes} plantões restantes`;
+
+    document.getElementById('dias').innerHTML =
+        `${diasRestantes} dias para 01/02/2027`;
+
+    const posicao =
+        5 + progresso * 83;
+
+    document.getElementById('lutadora')
+        .style.left = posicao + '%';
+
+}
+
+atualizar();
+
+setInterval(atualizar,60000);
+
+</script>
+
+</body>
+</html>
