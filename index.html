@@ -7,197 +7,224 @@
 <title>Contagem para as Férias</title>
 
 <style>
+*{
+    box-sizing:border-box;
+}
 
 body{
     margin:0;
-    font-family:Arial, sans-serif;
+    font-family:'Segoe UI', Arial, sans-serif;
     overflow:hidden;
     background:#111;
+    user-select:none;
 }
 
+/* Fundo com movimento lento */
 #fundo{
     position:fixed;
-    inset:0;
-    background:url('fundo.jpg') center center;
+    inset:-20px;
+    background:url('fundo.png') center center;
     background-size:cover;
-    filter:brightness(0.5);
+    filter:brightness(0.55);
+    animation:respirarFundo 30s ease-in-out infinite alternate;
+    z-index:0;
+}
+
+@keyframes respirarFundo{
+    0%   { transform:scale(1) translate(0, 0); }
+    100% { transform:scale(1.05) translate(-8px, -4px); }
 }
 
 #overlay{
     position:fixed;
     inset:0;
-    background:rgba(0,0,0,.25);
+    background:radial-gradient(circle at center, rgba(0,0,0,0.1) 0%, rgba(0,0,0,0.5) 100%);
+    z-index:1;
 }
 
+/* Vaga-lumes suaves */
+#particulas{
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    z-index:2;
+}
+
+.vagalume{
+    position:absolute;
+    width:5px;
+    height:5px;
+    border-radius:50%;
+    background:#fde047;
+    box-shadow:0 0 10px #facc15, 0 0 18px #fef08a;
+    opacity:0;
+    animation:flutuar var(--duracao) ease-in-out infinite;
+    animation-delay:var(--atraso);
+}
+
+@keyframes flutuar{
+    0%, 100%{
+        transform:translate(0, 0) scale(0.6);
+        opacity:0;
+    }
+    50%{
+        transform:translate(var(--dx), var(--dy)) scale(1.1);
+        opacity:0.75;
+    }
+}
+
+/* Painel Superior limpo */
 #painel{
     position:absolute;
-    top:20px;
+    top:24px;
     left:50%;
     transform:translateX(-50%);
     text-align:center;
     color:white;
     z-index:5;
     width:90%;
+    max-width:460px;
+    background:rgba(15, 23, 42, 0.55);
+    backdrop-filter:blur(6px);
+    padding:18px 26px;
+    border-radius:20px;
+    border:1px solid rgba(255,255,255,0.18);
+    box-shadow:0 10px 30px rgba(0,0,0,0.4);
 }
 
 h1{
-    margin-bottom:10px;
+    margin:0 0 8px 0;
+    font-size:1.8rem;
+    font-weight:600;
+    text-shadow:0 2px 8px rgba(0,0,0,0.6);
 }
 
 #contador{
     font-size:2rem;
     font-weight:bold;
+    color:#fde047;
+    text-shadow:0 0 15px rgba(250, 204, 21, 0.4);
+    min-height:42px;
 }
 
-#dias{
-    font-size:1.2rem;
-    margin-top:10px;
-}
-
+/* Caminho / Trilha de Terra e Pedras */
 #estrada{
     position:absolute;
-    bottom:70px;
-    left:5%;
-    width:90%;
-    height:14px;
-    background:#8e8e8e;
+    bottom:74px;
+    left:4%;
+    width:92%;
+    height:34px;
+    background:linear-gradient(180deg, #9a7b56 0%, #785b3a 55%, #4a3520 100%);
+    border-top:3px solid #cbb089;
+    border-bottom:4px solid #2e1f11;
     border-radius:20px;
+    box-shadow:
+        0 8px 20px rgba(0,0,0,0.75),
+        inset 0 2px 6px rgba(255,255,255,0.25);
     z-index:2;
 }
 
-#portal{
+#estrada::before{
+    content:'';
     position:absolute;
-    right:-25px;
-    top:-38px;
-    width:80px;
-    height:80px;
-    border-radius:50%;
-    background:
-      radial-gradient(circle at center,
-      #000 35%,
-      #222 55%,
-      #444 70%,
-      #111 100%);
-    box-shadow:
-      0 0 20px #000,
-      inset 0 0 20px #000;
-    z-index:4;
+    inset:6px 18px;
+    background-image:
+        radial-gradient(circle, rgba(255,248,220,0.35) 2px, transparent 3px),
+        radial-gradient(circle, rgba(46,31,17,0.45) 3px, transparent 4px);
+    background-size:48px 18px, 72px 22px;
+    background-position:0 2px, 24px 8px;
+    border-radius:14px;
+    pointer-events:none;
 }
 
-#lutadora{
+#progresso-barra{
+    height:100%;
+    width:0%;
+    border-radius:18px;
+    background:linear-gradient(90deg, rgba(245, 158, 11, 0.55), rgba(253, 224, 71, 0.75));
+    box-shadow:0 0 16px rgba(250, 204, 21, 0.5);
+    transition:width 1s ease;
+}
+
+/* Hospital no início da trilha */
+#hospital{
     position:absolute;
-    bottom:10px;
-    left:5%;
-    height:180px;
-    transition:left 1s ease;
+    left:-12px;
+    top:-34px;
+    width:88px;
+    height:88px;
+    border-radius:50%;
+    background:radial-gradient(circle at center, rgba(147, 197, 253, 0.32) 0%, rgba(59, 130, 246, 0.16) 55%, transparent 75%);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:3.1rem;
+    filter:drop-shadow(0 6px 12px rgba(0,0,0,0.75));
     z-index:3;
 }
 
-#rodape{
+/* Casinha no fim da trilha */
+#casa{
     position:absolute;
-    bottom:15px;
-    width:100%;
-    text-align:center;
-    color:white;
-    z-index:5;
-    font-size:14px;
+    right:-12px;
+    top:-34px;
+    width:88px;
+    height:88px;
+    border-radius:50%;
+    background:radial-gradient(circle at center, rgba(254, 240, 138, 0.35) 0%, rgba(245, 158, 11, 0.2) 55%, transparent 75%);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:3.2rem;
+    filter:drop-shadow(0 6px 12px rgba(0,0,0,0.75));
+    animation:brilhoCasa 3s ease-in-out infinite alternate;
+    z-index:3;
 }
 
-@media(max-width:768px){
+@keyframes brilhoCasa{
+    from { transform:scale(1); filter:drop-shadow(0 6px 12px rgba(0,0,0,0.75)); }
+    to   { transform:scale(1.06); filter:drop-shadow(0 0 18px rgba(253, 224, 71, 0.65)); }
+}
 
-    #lutadora{
-        height:120px;
+/* Lutadora com ritmo de caminhada e poeira nos pés */
+#lutadora-container{
+    position:absolute;
+    bottom:90px;
+    left:9%;
+    transform:translateX(-50%);
+    transition:left 1s ease;
+    z-index:4;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+}
+
+#lutadora{
+    height:175px;
+    filter:drop-shadow(0 6px 10px rgba(0,0,0,0.65));
+    animation:caminhadaCadenciada 0.95s ease-in-out infinite;
+    transform-origin:bottom center;
+}
+
+#sombra{
+    width:74px;
+    height:12px;
+    background:rgba(20, 12, 5, 0.72);
+    border-radius:50%;
+    margin-top:-10px;
+    filter:blur(2px);
+    animation:sombraCadenciada 0.95s ease-in-out infinite;
+}
+
+@keyframes caminhadaCadenciada{
+    0%, 100%{
+        transform:translateY(0px) rotate(0.5deg) scaleY(0.99);
     }
-
-    #contador{
-        font-size:1.5rem;
+    50%{
+        transform:translateY(-5px) rotate(2.2deg) scaleY(1.01);
     }
-
 }
 
-</style>
-</head>
-
-<body>
-
-<div id="fundo"></div>
-<div id="overlay"></div>
-
-<div id="painel">
-
-    <h1>🏖️ Rumo às férias</h1>
-
-    <div id="contador"></div>
-
-    <div id="dias"></div>
-
-</div>
-
-<div id="estrada">
-
-    <div id="portal"></div>
-
-</div>
-
-<img src="lutadora.png" id="lutadora">
-
-<div id="rodape">
-    Cada plantão concluído é um passo mais perto 🌴
-</div>
-
-<script>
-
-const TOTAL_PLANTOES = 112;
-
-const DATA_INICIAL = new Date('2026-11-29');
-const DATA_FERIAS = new Date('2027-02-01');
-
-function atualizar(){
-
-    const agora = new Date();
-
-    const totalTempo =
-        DATA_FERIAS - DATA_INICIAL;
-
-    const tempoDecorrido =
-        agora - DATA_INICIAL;
-
-    let progresso =
-        tempoDecorrido / totalTempo;
-
-    progresso = Math.max(0,Math.min(1,progresso));
-
-    const plantoesRestantes =
-        Math.ceil(
-            TOTAL_PLANTOES * (1 - progresso)
-        );
-
-    const diasRestantes =
-        Math.ceil(
-            (DATA_FERIAS - agora)
-            /
-            (1000*60*60*24)
-        );
-
-    document.getElementById('contador').innerHTML =
-        `${plantoesRestantes} plantões restantes`;
-
-    document.getElementById('dias').innerHTML =
-        `${diasRestantes} dias para 01/02/2027`;
-
-    const posicao =
-        5 + progresso * 83;
-
-    document.getElementById('lutadora')
-        .style.left = posicao + '%';
-
-}
-
-atualizar();
-
-setInterval(atualizar,60000);
-
-</script>
-
-</body>
-</html>
+@keyframes sombraCadenciada{
+    0%, 100%{
+        transform:scaleX(1.04);
