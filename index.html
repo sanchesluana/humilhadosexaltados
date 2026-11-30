@@ -3,6 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
 <meta name="theme-color" content="#0f172a">
 
 <!-- Configurações para abrir em tela cheia como App (iOS e Android) -->
@@ -37,7 +40,6 @@ body{
     justify-content:center;
 }
 
-/* Container externo para permitir deslizar no celular em pé */
 #viewport-scroll{
     width:100vw;
     height:100dvh;
@@ -47,7 +49,7 @@ body{
     overflow:hidden;
 }
 
-/* Palco ancorado na proporção da arte (Desktop e Celular Deitado) */
+/* Desktop e Telemóvel Deitado (Paisagem) */
 #palco-cenario{
     position:relative;
     width:100vw;
@@ -57,66 +59,6 @@ body{
     overflow:hidden;
     box-shadow:0 0 60px rgba(0,0,0,0.95);
     flex-shrink:0;
-}
-
-/* No celular em pé (Retrato): preenche 100% da altura sem esmagar */
-@media (orientation: portrait) {
-    #viewport-scroll{
-        display:block;
-        overflow-x:auto;
-        overflow-y:hidden;
-        -webkit-overflow-scrolling:touch;
-        scrollbar-width:none;
-    }
-    #viewport-scroll::-webkit-scrollbar{
-        display:none;
-    }
-    #palco-cenario{
-        width:calc(100dvh * 1.85);
-        height:100dvh;
-        max-width:none;
-        max-height:none;
-    }
-    #painel{
-        position:fixed !important;
-        top:max(14px, env(safe-area-inset-top)) !important;
-        left:50% !important;
-        transform:translateX(-50%) !important;
-        width:88vw !important;
-        max-width:340px !important;
-        padding:10px 14px !important;
-    }
-    #painel h1{
-        font-size:1.25rem !important;
-    }
-    #painel #contador{
-        font-size:1.45rem !important;
-        min-height:auto !important;
-    }
-    #painel #saudacao-clima{
-        font-size:0.74rem !important;
-    }
-    #nota-wrapper{
-        position:fixed !important;
-        bottom:max(14px, env(safe-area-inset-bottom)) !important;
-        right:14px !important;
-    }
-    #estrada{
-        left:18% !important;
-        width:64% !important;
-        bottom:54px !important;
-    }
-    #lutadora-container{
-        bottom:66px !important;
-    }
-    #lutadora{
-        height:115px !important;
-    }
-    #balao-pensamento{
-        bottom:125px !important;
-        width:185px !important;
-        font-size:11.5px !important;
-    }
 }
 
 /* Fundo com movimento lento + adaptação dia/noite */
@@ -152,7 +94,7 @@ body.noite #overlay{
     100% { transform:scale(1.02) translate(-3px, -2px); }
 }
 
-/* Área recortada do céu aberto (entre a árvore esquerda e o telhado direito) */
+/* Área recortada do céu aberto */
 #ceu-recorte{
     position:absolute;
     inset:0;
@@ -409,7 +351,7 @@ h1{
     opacity:0.92;
 }
 
-/* Caminho / Trilha centralizada com respiro confortável na base */
+/* Caminho / Trilha centralizada */
 #estrada{
     position:absolute;
     bottom:34px;
@@ -755,8 +697,68 @@ body.noite #casa{
     color:#60a5fa;
 }
 
-/* Celular Deitado (Paisagem) */
-@media (orientation: landscape) and (max-height:480px){
+/* Telemóvel em Pé (Retrato - ecrã estreito) */
+@media screen and (max-width: 600px) and (orientation: portrait) {
+    #viewport-scroll{
+        display:block;
+        overflow-x:auto;
+        overflow-y:hidden;
+        -webkit-overflow-scrolling:touch;
+        scrollbar-width:none;
+    }
+    #viewport-scroll::-webkit-scrollbar{
+        display:none;
+    }
+    #palco-cenario{
+        width:185dvh;
+        height:100dvh;
+        max-width:none;
+        max-height:none;
+    }
+    #painel{
+        position:fixed;
+        top:max(14px, env(safe-area-inset-top));
+        left:50%;
+        transform:translateX(-50%);
+        width:88vw;
+        max-width:340px;
+        padding:10px 14px;
+    }
+    h1{
+        font-size:1.25rem;
+    }
+    #contador{
+        font-size:1.45rem;
+        min-height:auto;
+    }
+    #saudacao-clima{
+        font-size:0.74rem;
+    }
+    #nota-wrapper{
+        position:fixed;
+        bottom:max(14px, env(safe-area-inset-bottom));
+        right:14px;
+    }
+    #estrada{
+        left:18%;
+        width:64%;
+        bottom:54px;
+    }
+    #lutadora-container{
+        bottom:66px;
+    }
+    #lutadora{
+        height:115px;
+    }
+    #balao-pensamento{
+        bottom:125px;
+        width:185px;
+        font-size:11.5px;
+    }
+}
+
+/* Telemóvel Deitado (Paisagem) */
+@media screen and (orientation: landscape) and (max-height:480px){
     #painel{
         top:8px;
         padding:8px 18px;
@@ -964,7 +966,7 @@ function aplicarClimaHorario(){
     if(ehNoite){
         document.body.classList.add('noite');
         document.documentElement.style.setProperty('--brilho-vagalume', '0.9');
-        saudacaoEl.textContent = '🌙 Plantão noturno? não pra mim';
+        saudacaoEl.textContent = '🌙 Plantão noturno? not today satam';
     } else {
         document.body.classList.remove('noite');
         document.documentElement.style.setProperty('--brilho-vagalume', '0.5');
@@ -1098,7 +1100,7 @@ function contarPlantoesDiasPares(agora){
 function centralizarNoCelularRetrato(progresso){
     const viewport = document.getElementById('viewport-scroll');
     const palco = document.getElementById('palco-cenario');
-    if(window.innerHeight > window.innerWidth){
+    if(window.innerWidth <= 600 && window.innerHeight > window.innerWidth){
         const posPct = 0.21 + progresso * 0.58;
         const alvoX = (palco.offsetWidth * posPct) - (window.innerWidth / 2);
         viewport.scrollLeft = Math.max(0, alvoX);
@@ -1132,7 +1134,7 @@ function atualizar(){
     document.getElementById('marco-75').classList.toggle('alcancada', progresso >= 0.75);
     document.getElementById('marco-carnaval').classList.toggle('alcancada', progresso >= 0.90);
 
-    const ehRetrato = window.innerHeight > window.innerWidth;
+    const ehRetrato = (window.innerWidth <= 600 && window.innerHeight > window.innerWidth);
     const posicao = ehRetrato ? (21 + progresso * 58) : (29 + progresso * 46);
 
     document.getElementById('lutadora-container').style.left = posicao + '%';
