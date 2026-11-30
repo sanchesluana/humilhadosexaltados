@@ -37,7 +37,7 @@ body{
     justify-content:center;
 }
 
-/* Palco ancorado na proporção da arte (evita cortar a panela no PC e trava gato/vapor no lugar exato) */
+/* Palco ancorado na proporção da arte */
 #palco-cenario{
     position:relative;
     width:100vw;
@@ -81,13 +81,12 @@ body.noite #overlay{
     100% { transform:scale(1.025) translate(-4px, -2px); }
 }
 
-/* Área recortada do céu aberto: pássaros saem de trás da árvore e somem atrás do telhado */
+/* Área recortada do céu aberto (entre a árvore esquerda e o telhado direito) */
 #ceu-recorte{
     position:absolute;
     inset:0;
     pointer-events:none;
     z-index:2;
-    /* Recorta exatamente o vão do céu entre a árvore esquerda (22%) e o telhado direito (58%) */
     clip-path:polygon(
         21% 0%,
         57% 0%,
@@ -213,11 +212,11 @@ body.noite .passaro svg{
     }
 }
 
-/* Zzz cravado na cabeça do gatinho dormindo na varanda */
+/* Zzz cravado na cabeça do gatinho dormindo junto à árvore à esquerda */
 #gatinho-zzz{
     position:absolute;
-    left:71.2%;
-    bottom:22.5%;
+    left:19.5%;
+    bottom:18%;
     pointer-events:none;
     z-index:2;
 }
@@ -248,7 +247,7 @@ body.noite .passaro svg{
     }
 }
 
-/* Vapor quentinho subindo da xícara/bule e da panela na mesa */
+/* Vapor quentinho subindo da xícara/bule e da panela na mesa à direita */
 .vapor-comida{
     position:absolute;
     bottom:43%;
@@ -257,11 +256,11 @@ body.noite .passaro svg{
 }
 
 #vapor-cafe{
-    left:83.5%;
+    left:84%;
 }
 
 #vapor-panela{
-    left:93.5%;
+    left:94.5%;
 }
 
 .fio-vapor{
@@ -737,14 +736,14 @@ body.noite #casa{
     <!-- Vaga-lumes + fuligens/pétalas caindo -->
     <div id="particulas"></div>
 
-    <!-- Zzz cravado no gatinho dormindo na varanda -->
+    <!-- Zzz cravado no gatinho dormindo junto à árvore à esquerda -->
     <div id="gatinho-zzz">
         <span class="zzz" style="--atraso-z: 0s;">z</span>
         <span class="zzz" style="--atraso-z: 1.4s; left: 7px;">z</span>
         <span class="zzz" style="--atraso-z: 2.8s; left: 14px;">Z</span>
     </div>
 
-    <!-- Fumaça quentinha do café e da panela na mesa -->
+    <!-- Fumaça quentinha do café e da panela na mesa à direita -->
     <div id="vapor-cafe" class="vapor-comida">
         <div class="fio-vapor" style="--atraso-v: 0s; left: 0px;">
             <svg viewBox="0 0 14 34"><path d="M7 32 Q2 24 7 17 Q12 10 7 2"/></svg>
