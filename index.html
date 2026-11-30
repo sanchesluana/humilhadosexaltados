@@ -846,7 +846,9 @@ const DATA_FERIAS = new Date(2027, 1, 1, 0, 0, 0);
 
 const FRASES_PENSAMENTO = [
     "Só mais um café e o tatame me espera ☕🥋",
+    "FAAAAK",
     "Será que eu devia ter pego aquele plantão extra? 🤔",
+    "ai deixa eu ir ali fazer um rôla",
     "Saudades daquela rede na varanda... 🌴",
     "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
     "Um plantão de cada vez, quero morrer! 💪",
@@ -888,11 +890,11 @@ function aplicarClimaHorario(){
     if(ehNoite){
         document.body.classList.add('noite');
         document.documentElement.style.setProperty('--brilho-vagalume', '0.9');
-        saudacaoEl.textContent = '🌙 Plantão noturno? Os vaga-lumes estão iluminando seu caminho';
+        saudacaoEl.textContent = '🌙 Plantão noturno? não pra mim';
     } else {
         document.body.classList.remove('noite');
         document.documentElement.style.setProperty('--brilho-vagalume', '0.5');
-        saudacaoEl.textContent = '☀️ Mais um dia lindo rumo ao descanso';
+        saudacaoEl.textContent = '☀️mal posso esperar pra voltar pra casa';
     }
 }
 
