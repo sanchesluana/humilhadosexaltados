@@ -31,21 +31,92 @@ body{
     user-select:none;
     -webkit-tap-highlight-color:transparent;
     width:100vw;
-    height:100vh;
+    height:100dvh;
     display:flex;
     align-items:center;
     justify-content:center;
 }
 
-/* Palco ancorado na proporção da arte */
+/* Container externo para permitir deslizar no celular em pé */
+#viewport-scroll{
+    width:100vw;
+    height:100dvh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    overflow:hidden;
+}
+
+/* Palco ancorado na proporção da arte (Desktop e Celular Deitado) */
 #palco-cenario{
     position:relative;
     width:100vw;
-    height:100vh;
-    max-width:calc(100vh * 2.34);
+    height:100dvh;
+    max-width:calc(100dvh * 2.34);
     max-height:calc(100vw / 2.34);
     overflow:hidden;
     box-shadow:0 0 60px rgba(0,0,0,0.95);
+    flex-shrink:0;
+}
+
+/* No celular em pé (Retrato): preenche 100% da altura sem esmagar */
+@media (orientation: portrait) {
+    #viewport-scroll{
+        display:block;
+        overflow-x:auto;
+        overflow-y:hidden;
+        -webkit-overflow-scrolling:touch;
+        scrollbar-width:none;
+    }
+    #viewport-scroll::-webkit-scrollbar{
+        display:none;
+    }
+    #palco-cenario{
+        width:calc(100dvh * 1.85);
+        height:100dvh;
+        max-width:none;
+        max-height:none;
+    }
+    #painel{
+        position:fixed !important;
+        top:max(14px, env(safe-area-inset-top)) !important;
+        left:50% !important;
+        transform:translateX(-50%) !important;
+        width:88vw !important;
+        max-width:340px !important;
+        padding:10px 14px !important;
+    }
+    #painel h1{
+        font-size:1.25rem !important;
+    }
+    #painel #contador{
+        font-size:1.45rem !important;
+        min-height:auto !important;
+    }
+    #painel #saudacao-clima{
+        font-size:0.74rem !important;
+    }
+    #nota-wrapper{
+        position:fixed !important;
+        bottom:max(14px, env(safe-area-inset-bottom)) !important;
+        right:14px !important;
+    }
+    #estrada{
+        left:18% !important;
+        width:64% !important;
+        bottom:54px !important;
+    }
+    #lutadora-container{
+        bottom:66px !important;
+    }
+    #lutadora{
+        height:115px !important;
+    }
+    #balao-pensamento{
+        bottom:125px !important;
+        width:185px !important;
+        font-size:11.5px !important;
+    }
 }
 
 /* Fundo com movimento lento + adaptação dia/noite */
@@ -129,10 +200,10 @@ body.noite .passaro svg{
 
 @keyframes voarCeu{
     0%   { transform:translateX(0) translateY(0px); }
-    25%  { transform:translateX(10vw) translateY(-10px); }
-    50%  { transform:translateX(22vw) translateY(4px); }
-    75%  { transform:translateX(34vw) translateY(-8px); }
-    100% { transform:translateX(46vw) translateY(0px); }
+    25%  { transform:translateX(10%) translateY(-10px); }
+    50%  { transform:translateX(22%) translateY(4px); }
+    75%  { transform:translateX(34%) translateY(-8px); }
+    100% { transform:translateX(46%) translateY(0px); }
 }
 
 /* Fuligens douradas, pétalas brancas das árvores e vaga-lumes */
@@ -200,13 +271,13 @@ body.noite .passaro svg{
         opacity:0.85;
     }
     50%{
-        transform:translate(var(--balanco), 45vh) rotate(180deg);
+        transform:translate(var(--balanco), 45dvh) rotate(180deg);
     }
     85%{
         opacity:0.75;
     }
     100%{
-        transform:translate(calc(var(--balanco) * -0.6), 92vh) rotate(360deg);
+        transform:translate(calc(var(--balanco) * -0.6), 92dvh) rotate(360deg);
         opacity:0;
     }
 }
@@ -684,7 +755,8 @@ body.noite #casa{
     color:#60a5fa;
 }
 
-@media(max-height:480px){
+/* Celular Deitado (Paisagem) */
+@media (orientation: landscape) and (max-height:480px){
     #painel{
         top:8px;
         padding:8px 18px;
@@ -744,99 +816,101 @@ body.noite #casa{
 
 <body>
 
-<div id="palco-cenario" onclick="fecharNotaSeFora(event)">
-    <div id="fundo"></div>
-    <div id="overlay"></div>
+<div id="viewport-scroll">
+    <div id="palco-cenario" onclick="fecharNotaSeFora(event)">
+        <div id="fundo"></div>
+        <div id="overlay"></div>
 
-    <!-- Passarinhos recortados para passar atrás da árvore e do telhado -->
-    <div id="ceu-recorte"></div>
+        <!-- Passarinhos recortados para passar atrás da árvore e do telhado -->
+        <div id="ceu-recorte"></div>
 
-    <!-- Vaga-lumes + fuligens/pétalas caindo -->
-    <div id="particulas"></div>
+        <!-- Vaga-lumes + fuligens/pétalas caindo -->
+        <div id="particulas"></div>
 
-    <!-- Zzz cravado no gatinho dormindo junto à árvore à esquerda -->
-    <div id="gatinho-zzz">
-        <span class="zzz" style="--atraso-z: 0s;">z</span>
-        <span class="zzz" style="--atraso-z: 1.4s; left: 7px;">z</span>
-        <span class="zzz" style="--atraso-z: 2.8s; left: 14px;">Z</span>
-    </div>
-
-    <!-- Vapor quentinho subindo da xícara e da panela -->
-    <div id="vapor-cafe" class="vapor-comida">
-        <div class="fio-vapor" style="--atraso-v: 0s; left: 0px;">
-            <svg viewBox="0 0 12 26"><path d="M6 24 C2 18 10 12 6 4"/></svg>
-        </div>
-        <div class="fio-vapor" style="--atraso-v: 1.7s; left: 8px;">
-            <svg viewBox="0 0 12 26"><path d="M6 24 C10 18 2 12 6 4"/></svg>
-        </div>
-    </div>
-
-    <div id="vapor-panela" class="vapor-comida">
-        <div class="fio-vapor" style="--atraso-v: 0.4s; left: -4px;">
-            <svg viewBox="0 0 12 26"><path d="M6 24 C2 18 10 12 6 4"/></svg>
-        </div>
-        <div class="fio-vapor" style="--atraso-v: 1.9s; left: 6px;">
-            <svg viewBox="0 0 12 26"><path d="M6 24 C10 18 2 12 6 4"/></svg>
-        </div>
-    </div>
-
-    <div id="painel">
-        <h1>🏡 Rumo às férias</h1>
-        <div id="contador">31 plantões restantes</div>
-        <div id="saudacao-clima"></div>
-    </div>
-
-    <div id="estrada">
-        <div id="hospital" title="Hospital / Plantão">🏥</div>
-
-        <div class="placa-marco" id="marco-25" style="left: 22%;">
-            <span class="placa-flor">🌸</span>
-            <div class="placa-tabua">25%</div>
-            <div class="placa-haste"></div>
+        <!-- Zzz cravado no gatinho dormindo junto à árvore à esquerda -->
+        <div id="gatinho-zzz">
+            <span class="zzz" style="--atraso-z: 0s;">z</span>
+            <span class="zzz" style="--atraso-z: 1.4s; left: 7px;">z</span>
+            <span class="zzz" style="--atraso-z: 2.8s; left: 14px;">Z</span>
         </div>
 
-        <div class="placa-marco" id="marco-50" style="left: 42%;">
-            <span class="placa-flor">🌻</span>
-            <div class="placa-tabua">Metade!</div>
-            <div class="placa-haste"></div>
+        <!-- Vapor quentinho subindo da xícara e da panela -->
+        <div id="vapor-cafe" class="vapor-comida">
+            <div class="fio-vapor" style="--atraso-v: 0s; left: 0px;">
+                <svg viewBox="0 0 12 26"><path d="M6 24 C2 18 10 12 6 4"/></svg>
+            </div>
+            <div class="fio-vapor" style="--atraso-v: 1.7s; left: 8px;">
+                <svg viewBox="0 0 12 26"><path d="M6 24 C10 18 2 12 6 4"/></svg>
+            </div>
         </div>
 
-        <div class="placa-marco" id="marco-75" style="left: 63%;">
-            <span class="placa-flor">🌺</span>
-            <div class="placa-tabua">Quase em casa</div>
-            <div class="placa-haste"></div>
+        <div id="vapor-panela" class="vapor-comida">
+            <div class="fio-vapor" style="--atraso-v: 0.4s; left: -4px;">
+                <svg viewBox="0 0 12 26"><path d="M6 24 C2 18 10 12 6 4"/></svg>
+            </div>
+            <div class="fio-vapor" style="--atraso-v: 1.9s; left: 6px;">
+                <svg viewBox="0 0 12 26"><path d="M6 24 C10 18 2 12 6 4"/></svg>
+            </div>
         </div>
 
-        <!-- Plaquinha extra de Carnaval 1 passo antes da casinha -->
-        <div class="placa-marco" id="marco-carnaval" style="left: 85%;">
-            <span class="placa-flor">🎉</span>
-            <div class="placa-tabua">Carnaval! 🎊</div>
-            <div class="placa-haste"></div>
+        <div id="painel">
+            <h1>🏡 Rumo às férias</h1>
+            <div id="contador">31 plantões restantes</div>
+            <div id="saudacao-clima"></div>
         </div>
 
-        <div id="progresso-barra"></div>
+        <div id="estrada">
+            <div id="hospital" title="Hospital / Plantão">🏥</div>
 
-        <div id="casa" onclick="interagirCasa(event)" title="Toque na casinha">
-            🏡
-            <div id="balao-casa">Falta pouco para o descanso merecido! ✨</div>
+            <div class="placa-marco" id="marco-25" style="left: 22%;">
+                <span class="placa-flor">🌸</span>
+                <div class="placa-tabua">25%</div>
+                <div class="placa-haste"></div>
+            </div>
+
+            <div class="placa-marco" id="marco-50" style="left: 42%;">
+                <span class="placa-flor">🌻</span>
+                <div class="placa-tabua">Metade!</div>
+                <div class="placa-haste"></div>
+            </div>
+
+            <div class="placa-marco" id="marco-75" style="left: 63%;">
+                <span class="placa-flor">🌺</span>
+                <div class="placa-tabua">Quase em casa</div>
+                <div class="placa-haste"></div>
+            </div>
+
+            <!-- Plaquinha extra de Carnaval 1 passo antes da casinha -->
+            <div class="placa-marco" id="marco-carnaval" style="left: 85%;">
+                <span class="placa-flor">🎉</span>
+                <div class="placa-tabua">Carnaval! 🎊</div>
+                <div class="placa-haste"></div>
+            </div>
+
+            <div id="progresso-barra"></div>
+
+            <div id="casa" onclick="interagirCasa(event)" title="Toque na casinha">
+                🏡
+                <div id="balao-casa">Falta pouco para o descanso merecido! ✨</div>
+            </div>
         </div>
-    </div>
 
-    <div id="lutadora-container" onclick="falarPensamento()" title="Toque nela">
-        <div id="balao-pensamento"></div>
-        <img src="lutadora.png" id="lutadora" alt="Lutadora">
-        <div id="sombra"></div>
-    </div>
-
-    <!-- Botão discreto de Nota da Escala -->
-    <div id="nota-wrapper">
-        <div id="balao-nota">
-            ⚠️ Os números podem variar porque a enfermeira especialista em terapia intensiva, emergência e trauma <strong>FAIXA AZUL NO JIU-JITSU</strong> pode aceitar um ou mais plantões extras e se arrepender logo depois 😅🥋
+        <div id="lutadora-container" onclick="falarPensamento()" title="Toque nela">
+            <div id="balao-pensamento"></div>
+            <img src="lutadora.png" id="lutadora" alt="Lutadora">
+            <div id="sombra"></div>
         </div>
-        <button id="btn-nota" onclick="alternarNota(event)" type="button">
-            <span>⚠️</span>
-            <span>Clica aqui senhora!</span>
-        </button>
+
+        <!-- Botão discreto de Nota da Escala -->
+        <div id="nota-wrapper">
+            <div id="balao-nota">
+                ⚠️ Os números podem variar porque a enfermeira especialista em terapia intensiva, emergência e trauma <strong>FAIXA AZUL NO JIU-JITSU</strong> pode aceitar um ou mais plantões extras e se arrepender logo depois 😅🥋
+            </div>
+            <button id="btn-nota" onclick="alternarNota(event)" type="button">
+                <span>⚠️</span>
+                <span>Clica aqui senhora!</span>
+            </button>
+        </div>
     </div>
 </div>
 
@@ -1021,6 +1095,16 @@ function contarPlantoesDiasPares(agora){
     return total;
 }
 
+function centralizarNoCelularRetrato(progresso){
+    const viewport = document.getElementById('viewport-scroll');
+    const palco = document.getElementById('palco-cenario');
+    if(window.innerHeight > window.innerWidth){
+        const posPct = 0.21 + progresso * 0.58;
+        const alvoX = (palco.offsetWidth * posPct) - (window.innerWidth / 2);
+        viewport.scrollLeft = Math.max(0, alvoX);
+    }
+}
+
 function atualizar(){
     aplicarClimaHorario();
 
@@ -1048,10 +1132,16 @@ function atualizar(){
     document.getElementById('marco-75').classList.toggle('alcancada', progresso >= 0.75);
     document.getElementById('marco-carnaval').classList.toggle('alcancada', progresso >= 0.90);
 
-    const posicao = 29 + progresso * 46;
+    const ehRetrato = window.innerHeight > window.innerWidth;
+    const posicao = ehRetrato ? (21 + progresso * 58) : (29 + progresso * 46);
+
     document.getElementById('lutadora-container').style.left = posicao + '%';
     document.getElementById('progresso-barra').style.width = (progresso * 100) + '%';
+
+    centralizarNoCelularRetrato(progresso);
 }
+
+window.addEventListener('resize', atualizar);
 
 criarParticulasECaida();
 criarPassaros();
