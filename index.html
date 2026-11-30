@@ -667,7 +667,7 @@ const FRASES_PENSAMENTO = [
     "Será que eu devia ter pego aquele plantão extra? 🤔",
     "Saudades daquela rede na varanda... 🌴",
     "Um plantão de cada vez, ninguém me segura! 💪",
-    "Modo UTI ativado, mas o coração já tá de férias 🩺✨",
+    "Modo CTI ativado, mas o coração já tá de férias 🩺✨",
     "Osss! Mais um dia vencido na escala 🥋💙",
     "Já estou ouvindo o som dos passarinhos do sítio 🐦"
 ];
@@ -772,23 +772,33 @@ function iniciarPoeira(){
 function contarPlantoesDiasPares(agora){
     let total = 0;
 
-    // Cria uma data começando hoje às 00:00
+    // Começa verificando a partir da data de hoje às 00:00
     let cursor = new Date(agora.getFullYear(), agora.getMonth(), agora.getDate());
+    const horaAtual = agora.getHours();
 
-    // Enquanto ainda não chegou no dia 01/02/2027
     while (cursor < DATA_FERIAS) {
         const dia = cursor.getDate();
-        const mes = cursor.getMonth(); // 10 = Novembro, 11 = Dezembro, 0 = Janeiro
+        const mes = cursor.getMonth();
         const ano = cursor.getFullYear();
+
+        const ehHoje = (
+            ano === agora.getFullYear() &&
+            mes === agora.getMonth() &&
+            dia === agora.getDate()
+        );
 
         const ehHojeExtra = (ano === 2026 && mes === 10 && dia === 29);
         const ehDiaPar = (dia % 2 === 0);
 
         if (ehHojeExtra || ehDiaPar) {
-            total++;
+            // Se o dia for hoje e já passou das 19h, o plantão já foi concluído!
+            if (ehHoje && horaAtual >= 19) {
+                // Não soma
+            } else {
+                total++;
+            }
         }
 
-        // Avança 1 dia
         cursor.setDate(cursor.getDate() + 1);
     }
 
