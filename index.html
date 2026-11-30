@@ -769,6 +769,32 @@ function iniciarPoeira(){
     }, 480);
 }
 
+function contarPlantoesDiasPares(agora){
+    let total = 0;
+
+    // Cria uma data começando hoje às 00:00
+    let cursor = new Date(agora.getFullYear(), agora.getMonth(), agora.getDate());
+
+    // Enquanto ainda não chegou no dia 01/02/2027
+    while (cursor < DATA_FERIAS) {
+        const dia = cursor.getDate();
+        const mes = cursor.getMonth(); // 10 = Novembro, 11 = Dezembro, 0 = Janeiro
+        const ano = cursor.getFullYear();
+
+        const ehHojeExtra = (ano === 2026 && mes === 10 && dia === 29);
+        const ehDiaPar = (dia % 2 === 0);
+
+        if (ehHojeExtra || ehDiaPar) {
+            total++;
+        }
+
+        // Avança 1 dia
+        cursor.setDate(cursor.getDate() + 1);
+    }
+
+    return total;
+}
+
 function atualizar(){
     aplicarClimaHorario();
 
@@ -779,11 +805,7 @@ function atualizar(){
     let progresso = tempoDecorrido / totalTempo;
     progresso = Math.max(0, Math.min(1, progresso));
 
-    const diasRestantes = Math.max(0, Math.ceil(
-        (DATA_FERIAS - agora) / (1000 * 60 * 60 * 24)
-    ));
-
-    const plantoesRestantes = Math.ceil(diasRestantes / 2);
+    const plantoesRestantes = contarPlantoesDiasPares(agora);
 
     const contadorEl = document.getElementById('contador');
 
