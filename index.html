@@ -65,10 +65,10 @@ body.noite #overlay{
     100% { transform:scale(1.05) translate(-8px, -4px); }
 }
 
-/* Passarinhos cruzando o céu ao longe */
+/* Passarinhos cruzando o céu aberto entre as árvores */
 #ceu-passaros{
     position:fixed;
-    top:12%;
+    top:18%;
     left:0;
     width:100%;
     height:25%;
@@ -78,33 +78,40 @@ body.noite #overlay{
 
 .passaro{
     position:absolute;
-    left:-40px;
-    font-size:14px;
-    opacity:0.55;
+    left:-60px;
+    width:22px;
+    height:12px;
+    opacity:0.75;
     animation:voarCeu var(--tempo-voo) linear infinite;
     animation-delay:var(--atraso-voo);
 }
 
-body.noite .passaro{
-    opacity:0.2;
+.passaro svg{
+    width:100%;
+    height:100%;
+    fill:none;
+    stroke:#3f2e21;
+    stroke-width:2.2;
+    stroke-linecap:round;
+    animation:baterAsas 0.7s ease-in-out infinite alternate;
+}
+
+body.noite .passaro svg{
+    stroke:#cbd5e1;
+    opacity:0.45;
+}
+
+@keyframes baterAsas{
+    0%   { transform:scaleY(1) translateY(0); }
+    100% { transform:scaleY(0.45) translateY(2px); }
 }
 
 @keyframes voarCeu{
-    0%{
-        transform:translateX(-40px) translateY(0px);
-    }
-    25%{
-        transform:translateX(28vw) translateY(-12px);
-    }
-    50%{
-        transform:translateX(55vw) translateY(4px);
-    }
-    75%{
-        transform:translateX(82vw) translateY(-10px);
-    }
-    100%{
-        transform:translateX(110vw) translateY(0px);
-    }
+    0%   { transform:translateX(-60px) translateY(0px); }
+    25%  { transform:translateX(28vw) translateY(-14px); }
+    50%  { transform:translateX(55vw) translateY(6px); }
+    75%  { transform:translateX(82vw) translateY(-12px); }
+    100% { transform:translateX(110vw) translateY(0px); }
 }
 
 /* Vaga-lumes suaves */
@@ -138,22 +145,22 @@ body.noite .passaro{
     }
 }
 
-/* Zzz do gatinho deitado perto da árvore */
+/* Zzz alinhado na cabeça do gatinho do novo fundo */
 #gatinho-zzz{
     position:fixed;
-    left:52%;
-    bottom:33%;
+    left:51%;
+    bottom:43%;
     pointer-events:none;
     z-index:2;
 }
 
 .zzz{
     position:absolute;
-    color:rgba(255, 255, 255, 0.75);
+    color:rgba(255, 255, 255, 0.85);
     font-weight:bold;
     font-style:italic;
     font-size:13px;
-    text-shadow:0 2px 6px rgba(0,0,0,0.8);
+    text-shadow:0 2px 6px rgba(0,0,0,0.85);
     opacity:0;
     animation:subirZzz 4.5s ease-in-out infinite;
     animation-delay:var(--atraso-z);
@@ -165,7 +172,7 @@ body.noite .passaro{
         opacity:0;
     }
     30%{
-        opacity:0.85;
+        opacity:0.9;
     }
     100%{
         transform:translate(16px, -34px) scale(1.2);
@@ -615,7 +622,7 @@ body.noite #casa{
 
 <div id="painel">
     <h1>🏡 Rumo às férias</h1>
-    <div id="contador">32 plantões restantes</div>
+    <div id="contador">31 plantões restantes</div>
     <div id="saudacao-clima"></div>
 </div>
 
@@ -655,7 +662,7 @@ body.noite #casa{
 </div>
 
 <div id="rodape">
-    ⚠️ Os números podem variar porque a enfermeira especialista em terapia intensiva, emergência e trauma <strong>FAIXA AZUL NO JIU-JITSU</strong> pode aceitar um ou mais plantões extras e se arrepender logo depois 😅🥋
+    ⚠️ Os números podem variar porque a enfermeira especialista em terapia intensiva, emergência e trauma <strong>FAIXA AZUL NO JIU-JITSU</strong> pode aceitar um ou mais plantões extras e se arrepender logo depois!
 </div>
 
 <script>
@@ -669,7 +676,7 @@ const FRASES_PENSAMENTO = [
     "Um plantão de cada vez, ninguém me segura! 💪",
     "Modo CTI ativado, mas o coração já tá de férias 🩺✨",
     "Osss! Mais um dia vencido na escala 🥋💙",
-    "Já estou ouvindo o som dos passarinhos do sítio 🐦"
+    "Já estou ouvindo o som dos passarinhos do🐦"
 ];
 
 let indiceFrase = 0;
@@ -746,15 +753,26 @@ function criarVagalumes(){
 
 function criarPassaros(){
     const container = document.getElementById('ceu-passaros');
-    for(let i = 0; i < 3; i++){
+    container.innerHTML = '';
+
+    const configuracoes = [
+        { top: 10, tempo: 26, atraso: 0, tamanho: 22 },
+        { top: 26, tempo: 26, atraso: 1.2, tamanho: 18 },
+        { top: 18, tempo: 26, atraso: 2.5, tamanho: 16 },
+        { top: 45, tempo: 32, atraso: 9, tamanho: 20 },
+        { top: 58, tempo: 32, atraso: 10.5, tamanho: 15 }
+    ];
+
+    configuracoes.forEach(cfg => {
         const b = document.createElement('div');
         b.className = 'passaro';
-        b.textContent = '🕊️';
-        b.style.top = (i * 22) + 'px';
-        b.style.setProperty('--tempo-voo', (24 + i * 7) + 's');
-        b.style.setProperty('--atraso-voo', (i * 8) + 's');
+        b.style.top = cfg.top + 'px';
+        b.style.width = cfg.tamanho + 'px';
+        b.style.setProperty('--tempo-voo', cfg.tempo + 's');
+        b.style.setProperty('--atraso-voo', cfg.atraso + 's');
+        b.innerHTML = `<svg viewBox="0 0 24 12"><path d="M2 8 Q7 1 12 7 Q17 1 22 8"/></svg>`;
         container.appendChild(b);
-    }
+    });
 }
 
 function iniciarPoeira(){
@@ -772,7 +790,6 @@ function iniciarPoeira(){
 function contarPlantoesDiasPares(agora){
     let total = 0;
 
-    // Começa verificando a partir da data de hoje às 00:00
     let cursor = new Date(agora.getFullYear(), agora.getMonth(), agora.getDate());
     const horaAtual = agora.getHours();
 
@@ -791,9 +808,8 @@ function contarPlantoesDiasPares(agora){
         const ehDiaPar = (dia % 2 === 0);
 
         if (ehHojeExtra || ehDiaPar) {
-            // Se o dia for hoje e já passou das 19h, o plantão já foi concluído!
             if (ehHoje && horaAtual >= 19) {
-                // Não soma
+                // Plantão do dia já encerrado às 19h
             } else {
                 total++;
             }
