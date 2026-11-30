@@ -1,0 +1,16 @@
+{
+  "name": "Rumo às Férias",
+  "short_name": "Férias",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#0f172a",
+  "theme_color": "#0f172a",
+  "icons": [
+    {
+      "src": "lutadora.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
