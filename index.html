@@ -228,3 +228,190 @@ h1{
 @keyframes sombraCadenciada{
     0%, 100%{
         transform:scaleX(1.04);
+        opacity:0.78;
+    }
+    50%{
+        transform:scaleX(0.88);
+        opacity:0.52;
+    }
+}
+
+/* Poeirinha levantando atrás dos pés */
+.poeira{
+    position:absolute;
+    bottom:6px;
+    left:38%;
+    width:8px;
+    height:8px;
+    border-radius:50%;
+    background:rgba(214, 190, 156, 0.65);
+    filter:blur(2px);
+    pointer-events:none;
+    animation:subirPoeira 1.1s ease-out forwards;
+}
+
+@keyframes subirPoeira{
+    0%{
+        transform:translate(0, 0) scale(0.5);
+        opacity:0.75;
+    }
+    100%{
+        transform:translate(-26px, -14px) scale(1.9);
+        opacity:0;
+    }
+}
+
+/* Rodapé com o aviso */
+#rodape{
+    position:absolute;
+    bottom:12px;
+    left:50%;
+    transform:translateX(-50%);
+    width:92%;
+    max-width:760px;
+    text-align:center;
+    color:#f1f5f9;
+    z-index:5;
+    font-size:13px;
+    line-height:1.4;
+    background:rgba(15, 23, 42, 0.55);
+    backdrop-filter:blur(4px);
+    padding:8px 16px;
+    border-radius:14px;
+    border:1px solid rgba(255,255,255,0.12);
+    text-shadow:0 1px 4px rgba(0,0,0,0.85);
+}
+
+#rodape strong{
+    color:#60a5fa;
+}
+
+@media(max-width:768px){
+    #lutadora{
+        height:115px;
+    }
+    #lutadora-container{
+        bottom:94px;
+    }
+    #estrada{
+        bottom:80px;
+    }
+    #hospital, #casa{
+        width:68px;
+        height:68px;
+        top:-24px;
+        font-size:2.4rem;
+    }
+    #contador{
+        font-size:1.5rem;
+    }
+    h1{
+        font-size:1.35rem;
+    }
+    #painel{
+        padding:14px 18px;
+    }
+    #rodape{
+        font-size:11.5px;
+        padding:6px 12px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div id="fundo"></div>
+<div id="overlay"></div>
+<div id="particulas"></div>
+
+<div id="painel">
+    <h1>🏡 Rumo às férias</h1>
+    <div id="contador">32 plantões restantes</div>
+</div>
+
+<div id="estrada">
+    <div id="hospital" title="Hospital / Plantão">🏥</div>
+    <div id="progresso-barra"></div>
+    <div id="casa" title="Lar doce lar">🏡</div>
+</div>
+
+<div id="lutadora-container">
+    <img src="lutadora.png" id="lutadora" alt="Lutadora">
+    <div id="sombra"></div>
+</div>
+
+<div id="rodape">
+    ⚠️ Os números podem variar porque a enfermeira especialista em terapia intensiva <strong>FAIXA AZUL NO JIU-JITSU</strong> pode aceitar um ou mais plantões extras e se arrepender logo depois 😅🥋
+</div>
+
+<script>
+const DATA_INICIAL = new Date(2026, 10, 29, 0, 0, 0);
+const DATA_FERIAS = new Date(2027, 1, 1, 0, 0, 0);
+
+function criarVagalumes(){
+    const container = document.getElementById('particulas');
+    for(let i = 0; i < 18; i++){
+        const p = document.createElement('div');
+        p.className = 'vagalume';
+        p.style.left = Math.random() * 100 + '%';
+        p.style.top = (20 + Math.random() * 60) + '%';
+        p.style.setProperty('--duracao', (5 + Math.random() * 6) + 's');
+        p.style.setProperty('--atraso', (Math.random() * 5) + 's');
+        p.style.setProperty('--dx', (Math.random() * 50 - 25) + 'px');
+        p.style.setProperty('--dy', (Math.random() * -50 - 10) + 'px');
+        container.appendChild(p);
+    }
+}
+
+function iniciarPoeira(){
+    const container = document.getElementById('lutadora-container');
+    setInterval(() => {
+        const grao = document.createElement('div');
+        grao.className = 'poeira';
+        grao.style.bottom = (4 + Math.random() * 6) + 'px';
+        grao.style.left = (32 + Math.random() * 16) + '%';
+        container.appendChild(grao);
+        setTimeout(() => grao.remove(), 1100);
+    }, 480);
+}
+
+function atualizar(){
+    const agora = new Date();
+
+    const totalTempo = DATA_FERIAS - DATA_INICIAL;
+    const tempoDecorrido = agora - DATA_INICIAL;
+
+    let progresso = tempoDecorrido / totalTempo;
+    progresso = Math.max(0, Math.min(1, progresso));
+
+    const diasRestantes = Math.max(0, Math.ceil(
+        (DATA_FERIAS - agora) / (1000 * 60 * 60 * 24)
+    ));
+
+    const plantoesRestantes = Math.ceil(diasRestantes / 2);
+
+    const contadorEl = document.getElementById('contador');
+
+    if(plantoesRestantes <= 0){
+        contadorEl.textContent = '🎉 Chegaram as férias! Em casa!';
+    } else if(plantoesRestantes === 1){
+        contadorEl.textContent = '1 plantão restante';
+    } else {
+        contadorEl.textContent = `${plantoesRestantes} plantões restantes`;
+    }
+
+    // Vai de 9% (saindo do hospital) até 92% (chegando em casa)
+    const posicao = 9 + progresso * 83;
+    document.getElementById('lutadora-container').style.left = posicao + '%';
+    document.getElementById('progresso-barra').style.width = (progresso * 100) + '%';
+}
+
+criarVagalumes();
+iniciarPoeira();
+atualizar();
+setInterval(atualizar, 60000);
+</script>
+
+</body>
+</html>
