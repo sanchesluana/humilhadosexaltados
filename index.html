@@ -429,6 +429,36 @@ h1{
     transform:scale(1);
 }
 
+/* Marco de Carnaval 1 passo antes da casinha */
+#marco-carnaval{
+    position:absolute;
+    left:90%;
+    bottom:16px;
+    transform:translateX(-50%);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    z-index:3;
+    pointer-events:none;
+}
+
+#marco-carnaval .carnaval-emoji{
+    font-size:24px;
+    filter:drop-shadow(0 4px 8px rgba(0,0,0,0.75));
+    animation:balancoCarnaval 2.4s ease-in-out infinite alternate;
+    transform-origin:bottom center;
+}
+
+#marco-carnaval.alcancada .carnaval-emoji{
+    filter:drop-shadow(0 0 12px rgba(250, 204, 21, 0.85));
+    transform:scale(1.12);
+}
+
+@keyframes balancoCarnaval{
+    0%   { transform:rotate(-7deg); }
+    100% { transform:rotate(7deg); }
+}
+
 /* Hospital no início da trilha */
 #hospital{
     position:absolute;
@@ -722,6 +752,12 @@ body.noite #casa{
         top:-18px;
         font-size:1.9rem;
     }
+    #marco-carnaval{
+        bottom:13px;
+    }
+    #marco-carnaval .carnaval-emoji{
+        font-size:19px;
+    }
     #nota-wrapper{
         bottom:10px;
         right:12px;
@@ -785,22 +821,27 @@ body.noite #casa{
     <div id="estrada">
         <div id="hospital" title="Hospital / Plantão">🏥</div>
 
-        <div class="placa-marco" id="marco-25" style="left: 28%;">
+        <div class="placa-marco" id="marco-25" style="left: 26%;">
             <span class="placa-flor">🌸</span>
             <div class="placa-tabua">25%</div>
             <div class="placa-haste"></div>
         </div>
 
-        <div class="placa-marco" id="marco-50" style="left: 50%;">
+        <div class="placa-marco" id="marco-50" style="left: 48%;">
             <span class="placa-flor">🌻</span>
             <div class="placa-tabua">Metade!</div>
             <div class="placa-haste"></div>
         </div>
 
-        <div class="placa-marco" id="marco-75" style="left: 74%;">
+        <div class="placa-marco" id="marco-75" style="left: 71%;">
             <span class="placa-flor">🌺</span>
             <div class="placa-tabua">Quase em casa</div>
             <div class="placa-haste"></div>
+        </div>
+
+        <!-- Emoji de Carnaval 1 passo antes de casa -->
+        <div id="marco-carnaval" title="Carnaval antes das férias!">
+            <span class="carnaval-emoji">🎭</span>
         </div>
 
         <div id="progresso-barra"></div>
@@ -1033,6 +1074,7 @@ function atualizar(){
     document.getElementById('marco-25').classList.toggle('alcancada', progresso >= 0.25);
     document.getElementById('marco-50').classList.toggle('alcancada', progresso >= 0.50);
     document.getElementById('marco-75').classList.toggle('alcancada', progresso >= 0.75);
+    document.getElementById('marco-carnaval').classList.toggle('alcancada', progresso >= 0.90);
 
     const posicao = 29 + progresso * 46;
     document.getElementById('lutadora-container').style.left = posicao + '%';
