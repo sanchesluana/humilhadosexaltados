@@ -338,10 +338,10 @@ h1{
     opacity:0.92;
 }
 
-/* Caminho / Trilha centralizada para deixar o gatinho (esquerda) e a mesa (direita) livres */
+/* Caminho / Trilha centralizada com respiro confortável na base */
 #estrada{
     position:absolute;
-    bottom:54px;
+    bottom:34px;
     left:26%;
     width:52%;
     height:26px;
@@ -538,7 +538,7 @@ body.noite #casa{
 /* Lutadora estática (sem pulos) + Balão de pensamento */
 #lutadora-container{
     position:absolute;
-    bottom:66px;
+    bottom:46px;
     left:29%;
     transform:translateX(-50%);
     transition:left 1s ease;
@@ -606,28 +606,81 @@ body.noite #casa{
     filter:blur(2px);
 }
 
-/* Rodapé com o aviso */
-#rodape{
+/* Botão discreto de Nota da Escala no canto inferior direito */
+#nota-wrapper{
     position:absolute;
-    bottom:max(8px, env(safe-area-inset-bottom));
-    left:50%;
-    transform:translateX(-50%);
-    width:92%;
-    max-width:760px;
-    text-align:center;
-    color:#f1f5f9;
-    z-index:5;
-    font-size:12px;
-    line-height:1.35;
-    background:rgba(15, 23, 42, 0.6);
-    backdrop-filter:blur(4px);
-    padding:6px 14px;
-    border-radius:14px;
-    border:1px solid rgba(255,255,255,0.12);
-    text-shadow:0 1px 4px rgba(0,0,0,0.85);
+    bottom:max(14px, env(safe-area-inset-bottom));
+    right:max(16px, env(safe-area-inset-right));
+    z-index:8;
+    display:flex;
+    flex-direction:column;
+    align-items:flex-end;
 }
 
-#rodape strong{
+#btn-nota{
+    background:rgba(15, 23, 42, 0.68);
+    backdrop-filter:blur(6px);
+    color:#f1f5f9;
+    border:1px solid rgba(255,255,255,0.22);
+    border-radius:999px;
+    padding:6px 13px;
+    font-size:12px;
+    font-weight:600;
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    gap:6px;
+    box-shadow:0 6px 16px rgba(0,0,0,0.5);
+    transition:all 0.2s ease;
+}
+
+#btn-nota:hover{
+    background:rgba(30, 41, 59, 0.85);
+    border-color:rgba(253, 224, 71, 0.5);
+}
+
+#btn-nota:active{
+    transform:scale(0.95);
+}
+
+#balao-nota{
+    position:absolute;
+    bottom:42px;
+    right:0;
+    width:310px;
+    max-width:85vw;
+    background:rgba(15, 23, 42, 0.92);
+    backdrop-filter:blur(8px);
+    color:#f8fafc;
+    padding:12px 15px;
+    border-radius:16px;
+    font-size:12.5px;
+    line-height:1.45;
+    box-shadow:0 12px 28px rgba(0,0,0,0.65);
+    border:1px solid rgba(96, 165, 250, 0.45);
+    opacity:0;
+    transform:translateY(8px) scale(0.94);
+    pointer-events:none;
+    transition:all 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+#balao-nota::after{
+    content:'';
+    position:absolute;
+    bottom:-7px;
+    right:24px;
+    border-width:7px 7px 0;
+    border-style:solid;
+    border-color:rgba(15, 23, 42, 0.92) transparent transparent;
+}
+
+#balao-nota.visivel{
+    opacity:1;
+    transform:translateY(0) scale(1);
+    pointer-events:auto;
+}
+
+#balao-nota strong{
     color:#60a5fa;
 }
 
@@ -652,7 +705,7 @@ body.noite #casa{
         height:95px;
     }
     #lutadora-container{
-        bottom:60px;
+        bottom:38px;
     }
     #balao-pensamento{
         bottom:102px;
@@ -660,7 +713,7 @@ body.noite #casa{
         font-size:11px;
     }
     #estrada{
-        bottom:48px;
+        bottom:26px;
         height:22px;
     }
     #hospital, #casa{
@@ -669,10 +722,17 @@ body.noite #casa{
         top:-18px;
         font-size:1.9rem;
     }
-    #rodape{
-        font-size:10px;
-        padding:4px 10px;
-        bottom:5px;
+    #nota-wrapper{
+        bottom:10px;
+        right:12px;
+    }
+    #btn-nota{
+        font-size:11px;
+        padding:5px 11px;
+    }
+    #balao-nota{
+        font-size:11.5px;
+        width:280px;
     }
 }
 </style>
@@ -680,7 +740,7 @@ body.noite #casa{
 
 <body>
 
-<div id="palco-cenario">
+<div id="palco-cenario" onclick="fecharNotaSeFora(event)">
     <div id="fundo"></div>
     <div id="overlay"></div>
 
@@ -757,8 +817,15 @@ body.noite #casa{
         <div id="sombra"></div>
     </div>
 
-    <div id="rodape">
-        ⚠️ Os números podem variar porque a enfermeira especialista em terapia intensiva, emergência e trauma <strong>FAIXA AZUL NO JIU-JITSU</strong> pode aceitar um ou mais plantões extras e se arrepender logo depois 😅🥋
+    <!-- Botão discreto de Nota da Escala -->
+    <div id="nota-wrapper">
+        <div id="balao-nota">
+            ⚠️ Os números podem variar porque a enfermeira especialista em terapia intensiva, emergência e trauma <strong>FAIXA AZUL NO JIU-JITSU</strong> pode aceitar um ou mais plantões extras e se arrepender logo depois 😅🥋
+        </div>
+        <button id="btn-nota" onclick="alternarNota(event)" type="button">
+            <span>⚠️</span>
+            <span>Nota da escala</span>
+        </button>
     </div>
 </div>
 
@@ -779,6 +846,27 @@ const FRASES_PENSAMENTO = [
 let indiceFrase = 0;
 let timerBalaoLutadora = null;
 let timerBalaoCasa = null;
+let timerNota = null;
+
+function alternarNota(e){
+    e.stopPropagation();
+    const balao = document.getElementById('balao-nota');
+    const ficouVisivel = balao.classList.toggle('visivel');
+
+    clearTimeout(timerNota);
+    if(ficouVisivel){
+        timerNota = setTimeout(() => {
+            balao.classList.remove('visivel');
+        }, 7000);
+    }
+}
+
+function fecharNotaSeFora(e){
+    const wrapper = document.getElementById('nota-wrapper');
+    if(!wrapper.contains(e.target)){
+        document.getElementById('balao-nota').classList.remove('visivel');
+    }
+}
 
 function aplicarClimaHorario(){
     const hora = new Date().getHours();
@@ -945,7 +1033,6 @@ function atualizar(){
     document.getElementById('marco-50').classList.toggle('alcancada', progresso >= 0.50);
     document.getElementById('marco-75').classList.toggle('alcancada', progresso >= 0.75);
 
-    // Caminha de 29% (saída do hospital) até 75% (chegada na casinha)
     const posicao = 29 + progresso * 46;
     document.getElementById('lutadora-container').style.left = posicao + '%';
     document.getElementById('progresso-barra').style.width = (progresso * 100) + '%';
