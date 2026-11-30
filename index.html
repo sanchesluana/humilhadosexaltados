@@ -2,9 +2,21 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#0f172a">
 
-<title>Contagem para as Férias</title>
+<!-- Configurações para abrir em tela cheia como App (iOS e Android) -->
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Rumo às Férias">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="application-name" content="Rumo às Férias">
+
+<link rel="apple-touch-icon" href="lutadora.png">
+<link rel="icon" type="image/png" href="lutadora.png">
+<link rel="manifest" href="manifest.json">
+
+<title>Rumo às Férias</title>
 
 <style>
 *{
@@ -164,7 +176,7 @@ body.noite .passaro{
 /* Painel Superior */
 #painel{
     position:absolute;
-    top:22px;
+    top:max(22px, env(safe-area-inset-top));
     left:50%;
     transform:translateX(-50%);
     text-align:center;
@@ -520,7 +532,7 @@ body.noite #casa{
 /* Rodapé com o aviso */
 #rodape{
     position:absolute;
-    bottom:12px;
+    bottom:max(12px, env(safe-area-inset-bottom));
     left:50%;
     transform:translateX(-50%);
     width:92%;
@@ -610,7 +622,6 @@ body.noite #casa{
 <div id="estrada">
     <div id="hospital" title="Hospital / Plantão">🏥</div>
 
-    <!-- Plaquinhas de marco na trilha -->
     <div class="placa-marco" id="marco-25" style="left: 28%;">
         <span class="placa-flor">🌸</span>
         <div class="placa-tabua">25%</div>
@@ -656,16 +667,15 @@ const FRASES_PENSAMENTO = [
     "Será que eu devia ter pego aquele plantão extra? 🤔",
     "Saudades daquela rede na varanda... 🌴",
     "Um plantão de cada vez, ninguém me segura! 💪",
-    "Modo CTI ativado, mas o coração já tá de férias 🩺✨",
+    "Modo UTI ativado, mas o coração já tá de férias 🩺✨",
     "Osss! Mais um dia vencido na escala 🥋💙",
-    "Já estou sentindo o bolo de mamãeee"
+    "Já estou ouvindo o som dos passarinhos do sítio 🐦"
 ];
 
 let indiceFrase = 0;
 let timerBalaoLutadora = null;
 let timerBalaoCasa = null;
 
-// Ajusta clima visual conforme hora do dia
 function aplicarClimaHorario(){
     const hora = new Date().getHours();
     const ehNoite = (hora >= 18 || hora < 6);
@@ -682,7 +692,6 @@ function aplicarClimaHorario(){
     }
 }
 
-// Balãozinho ao clicar na lutadora
 function falarPensamento(){
     const balao = document.getElementById('balao-pensamento');
     balao.textContent = FRASES_PENSAMENTO[indiceFrase];
@@ -696,7 +705,6 @@ function falarPensamento(){
     }, 4000);
 }
 
-// Corações e mensagem ao clicar na casinha
 function interagirCasa(e){
     const casa = document.getElementById('casa');
     const balao = document.getElementById('balao-casa');
@@ -787,12 +795,10 @@ function atualizar(){
         contadorEl.textContent = `${plantoesRestantes} plantões restantes`;
     }
 
-    // Acende as florzinhas das plaquinhas conforme o progresso
     document.getElementById('marco-25').classList.toggle('alcancada', progresso >= 0.25);
     document.getElementById('marco-50').classList.toggle('alcancada', progresso >= 0.50);
     document.getElementById('marco-75').classList.toggle('alcancada', progresso >= 0.75);
 
-    // Vai de 9% (hospital) até 92% (casa)
     const posicao = 9 + progresso * 83;
     document.getElementById('lutadora-container').style.left = posicao + '%';
     document.getElementById('progresso-barra').style.width = (progresso * 100) + '%';
